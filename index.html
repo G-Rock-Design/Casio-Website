@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="antialiased scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Watch - Hero Section</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        stone: {
+                            300: '#D6D3D1',
+                            500: '#78716C',
+                            600: '#57534E',
+                            900: '#1C1917',
+                        },
+                        offwhite: '#EAEAE5',
+                    },
+                    letterSpacing: {
+                        tighter: '-0.05em',
+                        widest: '0.1em',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lenis, GSAP, ScrollTrigger, SplitType -->
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/split-type"></script>
+
+    <style>
+        /* Base styles */
+        body {
+            background-color: #EAEAE5;
+            color: #1C1917;
+            overflow-x: hidden;
+        }
+
+        /* Ghost Text / Outline Effect */
+        .text-outline-dark {
+            -webkit-text-stroke: 1.5px rgba(28, 25, 23, 0.2);
+            color: transparent;
+        }
+
+        /* Micro-interactions & Animations */
+        .pulse-glow {
+            animation: pulseGlow 2.5s infinite;
+        }
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(28, 25, 23, 0.35); }
+            70% { box-shadow: 0 0 0 15px rgba(28, 25, 23, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(28, 25, 23, 0); }
+        }
+
+        /* Button Hover Enhancements */
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .btn-primary:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* Hide elements before GSAP animation */
+        .gsap-reveal, .gsap-stagger-btn {
+            visibility: hidden;
+        }
+
+        /* Split Type Chars */
+        .char {
+            transform: translateY(110%);
+            opacity: 0;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        /* Video Container adjustments */
+        #video-container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Pin Spacer adjustments for smooth scrolling */
+        .lenis.lenis-smooth {
+            scroll-behavior: auto;
+        }
+        
+        /* Grid Overlay (from Design System) */
+        .grid-bg {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            z-index: 0;
+        }
+        .grid-bg div {
+            border-right: 1px solid rgba(214, 211, 209, 0.2);
+            height: 100%;
+        }
+        .grid-bg div:first-child {
+            border-left: 1px solid rgba(214, 211, 209, 0.2);
+        }
+    </style>
+</head>
+<body class="selection:bg-stone-900 selection:text-white">
+
+    <!-- Grid Background -->
+    <div class="grid-bg hidden md:grid">
+        <div class="col-span-3"></div>
+        <div class="col-span-6"></div>
+        <div class="col-span-3"></div>
+    </div>
+
+    <!-- Pinned Hero Section -->
+    <section id="hero-pin" class="relative w-full h-screen overflow-hidden border-b border-stone-300/60">
+        
+        <!-- Giant Ghost Text Background -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-0 w-full text-center select-none gsap-ghost">
+            <h1 class="text-[15rem] md:text-[25rem] font-extrabold text-outline-dark uppercase tracking-tighter whitespace-nowrap opacity-60">CHRONOS</h1>
+        </div>
+
+        <div class="container mx-auto h-full px-6 md:px-16 grid grid-cols-1 md:grid-cols-12 relative z-10">
+            
+            <!-- Left Content: Typography & CTA -->
+            <div class="col-span-1 md:col-span-5 h-full flex flex-col justify-center">
+                
+                <!-- Top Label -->
+                <div class="gsap-reveal inline-flex items-center gap-2.5 mb-8 px-4 py-2 bg-white/80 rounded-full border border-stone-300/80 backdrop-blur-md w-max shadow-sm">
+                    <span class="w-2 h-2 rounded-full bg-stone-900 animate-ping"></span>
+                    <span class="text-[10px] font-mono uppercase tracking-widest text-stone-900 font-bold">SYSTEM V8.0.0 READY</span>
+                </div>
+                
+                <!-- Main Headline -->
+                <h1 class="text-6xl md:text-[5.5rem] font-bold tracking-tighter leading-[0.9] mb-6 text-stone-900" id="main-headline">
+                    O Tempo,<br>
+                    <span class="font-light text-stone-600">Redefinido.</span>
+                </h1>
+                
+                <!-- Description -->
+                <p class="gsap-reveal text-base md:text-lg text-stone-600 max-w-md leading-relaxed mb-10">
+                    Aura System Watch. Engenharia de precisão encontra um design minimalista implacável. Criado para aqueles que ditam o próprio ritmo.
+                </p>
+
+                <!-- CTAs -->
+                <div class="flex flex-wrap items-center gap-6">
+                    <a href="#" class="gsap-stagger-btn btn-primary px-8 py-4 bg-stone-900 text-white rounded-full text-sm font-semibold transition-all duration-300 flex items-center gap-3 shadow-xl pulse-glow hover:scale-105">
+                        Explorar Design
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </a>
+                    <a href="#" class="gsap-stagger-btn px-6 py-4 text-sm font-semibold text-stone-600 hover:text-stone-900 transition-colors flex items-center gap-2 group">
+                        Ver Especificações
+                        <span class="block w-0 h-[2px] bg-stone-900 transition-all duration-300 group-hover:w-4"></span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Content: Video Layer & Details -->
+            <div class="col-span-1 md:col-span-7 h-full relative flex items-center justify-center md:justify-end">
+                
+                <!-- Video Container -->
+                <div class="w-[85%] md:w-[75%] h-[60%] md:h-[80%] relative z-10 rounded-[2rem] overflow-hidden shadow-2xl border border-white/40 gsap-video-container transform transition-transform duration-700 hover:scale-[1.02]">
+                    <video 
+                        id="hero-video" 
+                        class="w-full h-full object-cover"
+                        src="raw files/vídeo2.mp4.mp4" 
+                        playsinline 
+                        muted 
+                        preload="auto">
+                    </video>
+                </div>
+
+                <!-- Right Side Details / Specs (Floating) -->
+                <div class="hidden md:flex absolute right-0 top-1/3 flex-col gap-12 text-right">
+                    <div class="gsap-side-detail">
+                        <span class="text-[10px] font-mono text-stone-500 uppercase tracking-widest block mb-1">MATERIAL</span>
+                        <span class="text-sm font-bold text-stone-900">Titanium Grade 5</span>
+                    </div>
+                    <div class="gsap-side-detail">
+                        <span class="text-[10px] font-mono text-stone-500 uppercase tracking-widest block mb-1">CALIBER</span>
+                        <span class="text-sm font-bold text-stone-900">Aura-X Automatic</span>
+                    </div>
+                    <div class="gsap-side-detail">
+                        <span class="text-[10px] font-mono text-stone-500 uppercase tracking-widest block mb-1">CRYSTAL</span>
+                        <span class="text-sm font-bold text-stone-900">Sapphire Domed</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Spacer to allow scrolling and testing the pin effect -->
+    <section class="h-[200vh] bg-stone-900 text-white flex items-center justify-center border-t border-stone-800">
+        <div class="text-center">
+            <h2 class="text-4xl font-bold tracking-tighter mb-4">Mais Conteúdo</h2>
+            <p class="text-stone-400 font-mono text-sm uppercase tracking-widest">O Scroll Scrubbing termina aqui.</p>
+        </div>
+    </section>
+
+    <script>
+        // Initialize Lenis Smooth Scroll
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            gestureDirection: 'vertical',
+            smooth: true,
+            mouseMultiplier: 1,
+            smoothTouch: false,
+            touchMultiplier: 2,
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // Register GSAP Plugins
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Custom Easing
+        const customEase = "power4.out";
+
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Initial Animations
+            
+            // Split Type for Headline
+            const headline = new SplitType('#main-headline', { types: 'lines, words, chars' });
+            
+            const tl = gsap.timeline();
+            
+            // Ghost Text Fade In
+            tl.fromTo('.gsap-ghost', 
+                { opacity: 0, scale: 0.95 },
+                { opacity: 0.6, scale: 1, duration: 1.5, ease: "power2.out" }
+            );
+
+            // Headline Chars Stagger
+            tl.fromTo(headline.chars, 
+                { y: '110%', opacity: 0 },
+                { y: '0%', opacity: 1, duration: 1, stagger: 0.02, ease: customEase },
+                "-=1.0"
+            );
+
+            // Reveal descriptions and top label
+            tl.fromTo('.gsap-reveal',
+                { y: 30, opacity: 0, autoAlpha: 0 },
+                { y: 0, opacity: 1, autoAlpha: 1, duration: 1, stagger: 0.2, ease: customEase },
+                "-=0.6"
+            );
+
+            // Buttons
+            tl.fromTo('.gsap-stagger-btn',
+                { y: 20, opacity: 0, autoAlpha: 0 },
+                { y: 0, opacity: 1, autoAlpha: 1, duration: 0.8, stagger: 0.1, ease: customEase },
+                "-=0.6"
+            );
+
+            // Side Details
+            tl.fromTo('.gsap-side-detail',
+                { x: 20, opacity: 0 },
+                { x: 0, opacity: 1, duration: 0.8, stagger: 0.15, ease: customEase },
+                "-=0.8"
+            );
+
+            // Video Container entry
+            tl.fromTo('.gsap-video-container',
+                { scale: 0.9, opacity: 0, rotation: -2 },
+                { scale: 1, opacity: 1, rotation: 0, duration: 1.5, ease: customEase },
+                "-=1.2"
+            );
+
+            // 2. Video Scroll Scrubbing Logic
+            const video = document.getElementById('hero-video');
+            
+            // Only initialize scroll scrubbing when metadata is loaded
+            video.addEventListener('loadedmetadata', () => {
+                
+                // MatchMedia to disable heavy scrub on mobile
+                ScrollTrigger.matchMedia({
+                    // Desktop
+                    "(min-width: 769px)": function() {
+                        let targetTime = 0;
+                        
+                        const tlScrub = gsap.timeline({
+                            scrollTrigger: {
+                                trigger: "#hero-pin",
+                                start: "top top",
+                                end: "+=350%", // Pin for 3.5x screen height
+                                pin: true,
+                                scrub: true, // Tie timeline to scroll
+                                onUpdate: (self) => {
+                                    // Calculate target time based on scroll progress
+                                    targetTime = self.progress * video.duration;
+                                }
+                            }
+                        });
+
+                        // Smooth interpolation using requestAnimationFrame for Apple-style scrub
+                        function updateVideoTime() {
+                            // Interpolate towards target time (smooths out rapid scrolling)
+                            video.currentTime += (targetTime - video.currentTime) * 0.1;
+                            requestAnimationFrame(updateVideoTime);
+                        }
+                        requestAnimationFrame(updateVideoTime);
+
+                        // Optional: Subtle animations on elements while scrubbing
+                        tlScrub.to('#main-headline', { opacity: 0, y: -50, duration: 1 }, 0)
+                               .to('.gsap-ghost', { y: -150, opacity: 0, duration: 1 }, 0)
+                               .to('.gsap-video-container', { scale: 1.1, duration: 1 }, 0);
+                    },
+                    
+                    // Mobile (Touch Devices)
+                    "(max-width: 768px)": function() {
+                        // Play video normally in loop instead of scrub to save performance
+                        video.loop = true;
+                        video.play();
+                        
+                        // Keep a smaller pin just for aesthetic transition
+                        gsap.to('#hero-pin', {
+                            scrollTrigger: {
+                                trigger: "#hero-pin",
+                                start: "top top",
+                                end: "+=100%",
+                                pin: true,
+                            }
+                        });
+                    }
+                });
+            });
+
+            // Fallback play if video data is already loaded from cache
+            if (video.readyState >= 2) {
+                video.dispatchEvent(new Event('loadedmetadata'));
+            }
+        });
+    </script>
+</body>
+</html>
